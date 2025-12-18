@@ -1,6 +1,5 @@
 import { useParams } from "wouter";
 import { useOrders } from "@/lib/order-context";
-import { Navbar } from "@/components/layout/navbar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { CheckCircle2, Circle, Clock, ChefHat, Package } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
@@ -15,7 +14,6 @@ export default function OrderTracking() {
   if (!order) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
         <div className="container mx-auto px-4 py-20 text-center">
           <h1 className="text-4xl font-heading font-bold mb-4">Order Not Found</h1>
           <p className="text-muted-foreground">We couldn't find an order with ID #{orderId}</p>
@@ -35,7 +33,6 @@ export default function OrderTracking() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">

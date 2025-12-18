@@ -1,6 +1,5 @@
 import { useOrders } from "@/lib/order-context";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Navbar } from "@/components/layout/navbar";
 import { useAuth } from "@/lib/auth-context";
 import { useLocation } from "wouter";
 import { useEffect } from "react";
@@ -35,7 +34,6 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
       <div className="container mx-auto px-4 py-8">
         <h1 className="text-4xl font-heading font-bold text-foreground mb-8">ADMIN DASHBOARD</h1>
         
