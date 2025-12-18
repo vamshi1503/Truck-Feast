@@ -9,17 +9,22 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { useCart } from "@/lib/cart-context";
+import { useOrders } from "@/lib/order-context";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLocation } from "wouter";
 
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, removeFromCart, updateQuantity, total, clearCart } = useCart();
+  const { addOrder } = useOrders();
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
+  const [customerName, setCustomerName] = useState("Hungry Customer");
 
   const handleCheckout = () => {
     setIsCheckoutOpen(true);
@@ -27,13 +32,21 @@ export function CartDrawer() {
   };
 
   const confirmOrder = () => {
+    const finalTotal = total * 1.08;
+    // Create the order in global context
+    const orderId = addOrder(customerName, items, finalTotal);
+    
     setIsCheckoutOpen(false);
     clearCart();
+    
     toast({
       title: "Order Placed! 🍔",
-      description: "Your food is being prepared. Order #1023",
+      description: `Your order #${orderId} is being prepared.`,
       duration: 5000,
     });
+
+    // Redirect to tracking page
+    setLocation(`/order/${orderId}`);
   };
 
   return (
@@ -132,7 +145,12 @@ export function CartDrawer() {
               <Label htmlFor="name" className="text-right">
                 Name
               </Label>
-              <Input id="name" defaultValue="Hungry Customer" className="col-span-3 bg-background border-input" />
+              <Input 
+                id="name" 
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                className="col-span-3 bg-background border-input" 
+              />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="card" className="text-right">

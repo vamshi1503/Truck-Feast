@@ -6,6 +6,7 @@ interface User {
   name: string;
   avatar?: string;
   provider?: "google" | "facebook" | "email";
+  role: "customer" | "chef" | "admin";
 }
 
 interface AuthContextType {
@@ -35,11 +36,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(true);
     // Mock login
     await new Promise((resolve) => setTimeout(resolve, 500));
+    
+    let role: "customer" | "chef" | "admin" = "customer";
+    if (email.includes("chef")) role = "chef";
+    if (email.includes("admin")) role = "admin";
+
     const mockUser: User = {
       id: Math.random().toString(),
       email,
       name: email.split("@")[0],
       provider: "email",
+      role,
     };
     setUser(mockUser);
     localStorage.setItem("neon_bites_user", JSON.stringify(mockUser));
@@ -55,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       name,
       provider: "email",
+      role: "customer",
     };
     setUser(mockUser);
     localStorage.setItem("neon_bites_user", JSON.stringify(mockUser));
@@ -71,6 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       name: provider === "google" ? "Google User" : "Facebook User",
       provider,
       avatar: `https://i.pravatar.cc/150?img=${Math.random() * 70 | 0}`,
+      role: "customer",
     };
     setUser(mockUser);
     localStorage.setItem("neon_bites_user", JSON.stringify(mockUser));

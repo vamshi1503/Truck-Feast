@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingBag, Truck, Menu, X, LogOut, LogIn } from "lucide-react";
+import { ShoppingBag, Truck, Menu, X, LogOut, LogIn, ChefHat, ShieldCheck } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 
 export function Navbar() {
@@ -48,6 +49,28 @@ export function Navbar() {
               </div>
             </Link>
           ))}
+          
+          {/* Role-based Links */}
+          {user?.role === "chef" && (
+            <Link href="/chef">
+              <div className={`text-sm font-medium transition-colors hover:text-primary cursor-pointer flex items-center gap-1 ${
+                  location === "/chef" ? "text-primary" : "text-muted-foreground"
+              }`}>
+                <ChefHat className="h-4 w-4" />
+                CHEF
+              </div>
+            </Link>
+          )}
+          {user?.role === "admin" && (
+            <Link href="/admin">
+              <div className={`text-sm font-medium transition-colors hover:text-primary cursor-pointer flex items-center gap-1 ${
+                  location === "/admin" ? "text-primary" : "text-muted-foreground"
+              }`}>
+                <ShieldCheck className="h-4 w-4" />
+                ADMIN
+              </div>
+            </Link>
+          )}
         </div>
 
         {/* Actions */}
@@ -80,8 +103,33 @@ export function Navbar() {
               <DropdownMenuContent align="end" className="w-48 bg-card border-border">
                 <div className="px-4 py-2 border-b border-border">
                   <p className="text-sm font-semibold text-foreground">{user.name}</p>
-                  <p className="text-xs text-muted-foreground">{user.email}</p>
+                  <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
                 </div>
+                
+                {user.role === "chef" && (
+                    <DropdownMenuItem asChild>
+                        <Link href="/chef">
+                            <div className="cursor-pointer flex items-center gap-2">
+                                <ChefHat className="h-4 w-4" />
+                                Kitchen
+                            </div>
+                        </Link>
+                    </DropdownMenuItem>
+                )}
+                
+                {user.role === "admin" && (
+                    <DropdownMenuItem asChild>
+                        <Link href="/admin">
+                            <div className="cursor-pointer flex items-center gap-2">
+                                <ShieldCheck className="h-4 w-4" />
+                                Dashboard
+                            </div>
+                        </Link>
+                    </DropdownMenuItem>
+                )}
+                
+                {(user.role === "chef" || user.role === "admin") && <DropdownMenuSeparator className="bg-border" />}
+
                 <DropdownMenuItem
                   onClick={logout}
                   className="text-destructive focus:text-destructive cursor-pointer flex items-center gap-2"
