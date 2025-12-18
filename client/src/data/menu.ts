@@ -6,6 +6,7 @@ export interface MenuItem {
   category: "burgers" | "tacos" | "sides" | "drinks";
   image?: string;
   popular?: boolean;
+  dietary?: ("spicy" | "veg" | "gf")[];
 }
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -24,6 +25,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 10.99,
     category: "tacos",
     popular: true,
+    dietary: ["gf"],
   },
   {
     id: 3,
@@ -32,6 +34,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 8.99,
     category: "sides",
     popular: true,
+    dietary: ["gf"],
   },
   {
     id: 4,
@@ -39,6 +42,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: "Buttermilk fried chicken, spicy slaw, pickles, toasted bun.",
     price: 11.99,
     category: "burgers",
+    dietary: ["spicy"],
   },
   {
     id: 5,
@@ -46,6 +50,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: "Beer battered cod, cabbage slaw, chipotle mayo, pico de gallo.",
     price: 11.99,
     category: "tacos",
+    dietary: ["spicy"],
   },
   {
     id: 6,
@@ -53,6 +58,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: "Roasted corn, cotija cheese, mayo, tajin, lime.",
     price: 5.99,
     category: "sides",
+    dietary: ["veg", "gf", "spicy"],
   },
   {
     id: 7,
@@ -60,6 +66,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: "House-made blue raspberry lemonade.",
     price: 4.50,
     category: "drinks",
+    dietary: ["veg", "gf"],
   },
   {
     id: 8,
@@ -67,5 +74,6 @@ export const MENU_ITEMS: MenuItem[] = [
     description: "Glass bottle.",
     price: 3.50,
     category: "drinks",
+    dietary: ["veg", "gf"],
   },
 ];

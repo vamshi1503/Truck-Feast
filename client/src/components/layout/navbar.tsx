@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingBag, Truck, Menu, X, LogOut, LogIn, ChefHat, ShieldCheck } from "lucide-react";
+import { ShoppingBag, Truck, Menu, X, LogOut, LogIn, ChefHat, ShieldCheck, Award } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
 
 export function Navbar() {
   const { setIsOpen, itemCount } = useCart();
@@ -93,25 +95,29 @@ export function Navbar() {
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Avatar className="h-10 w-10 cursor-pointer hover:opacity-80 transition-opacity">
+                <Avatar className="h-10 w-10 cursor-pointer hover:opacity-80 transition-opacity ring-2 ring-primary/20">
                   <AvatarImage src={user.avatar} />
                   <AvatarFallback className="bg-primary text-primary-foreground font-bold">
                     {user.name.charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 bg-card border-border">
-                <div className="px-4 py-2 border-b border-border">
+              <DropdownMenuContent align="end" className="w-56 bg-card border-border">
+                <div className="px-4 py-3 border-b border-border bg-secondary/50">
                   <p className="text-sm font-semibold text-foreground">{user.name}</p>
-                  <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+                  <p className="text-xs text-muted-foreground capitalize mb-2">{user.role}</p>
+                  <div className="flex items-center gap-2 bg-primary/10 px-2 py-1 rounded-md">
+                    <Award className="h-3 w-3 text-primary" />
+                    <span className="text-xs font-bold text-primary">240 Points</span>
+                  </div>
                 </div>
                 
                 {user.role === "chef" && (
                     <DropdownMenuItem asChild>
                         <Link href="/chef">
-                            <div className="cursor-pointer flex items-center gap-2">
+                            <div className="cursor-pointer flex items-center gap-2 py-2">
                                 <ChefHat className="h-4 w-4" />
-                                Kitchen
+                                Kitchen Display
                             </div>
                         </Link>
                     </DropdownMenuItem>
@@ -120,9 +126,9 @@ export function Navbar() {
                 {user.role === "admin" && (
                     <DropdownMenuItem asChild>
                         <Link href="/admin">
-                            <div className="cursor-pointer flex items-center gap-2">
+                            <div className="cursor-pointer flex items-center gap-2 py-2">
                                 <ShieldCheck className="h-4 w-4" />
-                                Dashboard
+                                Admin Dashboard
                             </div>
                         </Link>
                     </DropdownMenuItem>
@@ -132,7 +138,7 @@ export function Navbar() {
 
                 <DropdownMenuItem
                   onClick={logout}
-                  className="text-destructive focus:text-destructive cursor-pointer flex items-center gap-2"
+                  className="text-destructive focus:text-destructive cursor-pointer flex items-center gap-2 py-2"
                 >
                   <LogOut className="h-4 w-4" />
                   Logout
