@@ -1,12 +1,21 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingBag, Truck, Menu, X } from "lucide-react";
+import { ShoppingBag, Truck, Menu, X, LogOut, LogIn } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
+import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
 import { useState } from "react";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Navbar() {
   const { setIsOpen, itemCount } = useCart();
+  const { user, logout } = useAuth();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -57,6 +66,41 @@ export function Navbar() {
             )}
           </Button>
 
+          {/* User Profile / Auth */}
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Avatar className="h-10 w-10 cursor-pointer hover:opacity-80 transition-opacity">
+                  <AvatarImage src={user.avatar} />
+                  <AvatarFallback className="bg-primary text-primary-foreground font-bold">
+                    {user.name.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 bg-card border-border">
+                <div className="px-4 py-2 border-b border-border">
+                  <p className="text-sm font-semibold text-foreground">{user.name}</p>
+                  <p className="text-xs text-muted-foreground">{user.email}</p>
+                </div>
+                <DropdownMenuItem
+                  onClick={logout}
+                  className="text-destructive focus:text-destructive cursor-pointer flex items-center gap-2"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <div className="hidden md:flex items-center gap-2">
+              <Link href="/login">
+                <Button variant="ghost" className="text-foreground hover:bg-white/5">
+                  SIGN IN
+                </Button>
+              </Link>
+            </div>
+          )}
+
           {/* Mobile Menu Toggle */}
           <div className="md:hidden">
             <Button
@@ -90,6 +134,29 @@ export function Navbar() {
                 </div>
               </Link>
             ))}
+            {!user && (
+              <Link href="/login">
+                <div
+                  className="text-lg font-heading font-bold cursor-pointer text-primary"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  SIGN IN
+                </div>
+              </Link>
+            )}
+            {user && (
+              <Button
+                onClick={() => {
+                  logout();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full justify-start text-destructive hover:text-destructive"
+                variant="ghost"
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
+              </Button>
+            )}
           </div>
         </div>
       )}
